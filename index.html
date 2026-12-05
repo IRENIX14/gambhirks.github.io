@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engineering portfolio showcasing projects, skills, achievements and experiences.">
+  <title>My Portfolio | Engineering & Beyond</title>
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --card: #111b2c;
+      --blue: #3998ff;
+      --white: #f4f7ff;
+      --muted: #a1aec2;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,24,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logo span, .blue {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 90px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      letter-spacing: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 7px;
+      border: 1px solid var(--blue);
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .primary {
+      background: var(--blue);
+      color: #06101e;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(57,152,255,.2);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 35px;
+      max-width: 650px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p, .about-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 12px 5px 0 0;
+      background: rgba(57,152,255,.12);
+      color: #78b8ff;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--blue);
+      padding-left: 25px;
+    }
+
+    .timeline-item {
+      margin-bottom: 30px;
+    }
+
+    .timeline-item small {
+      color: var(--blue);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact .buttons {
+      justify-content: center;
+    }
+
+    footer {
+      padding: 25px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 750px) {
+      .menu-btn { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #111b2c;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links.active { display: flex; }
+
+      .grid, .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 65px 0; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">PORTFOLIO<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero container" id="home">
+  <div class="hero-content reveal">
+    <p class="eyebrow">ENGINEERING STUDENT • CREATOR • EXPLORER</p>
+
+    <h1>Hello, I'm <span class="blue">YOUR NAME.</span></h1>
+
+    <p class="subtitle">
+      Information Science & Engineering student passionate about
+      technology, creativity, sports and exploring new possibilities.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn">Let's Connect</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container reveal">
+    <p class="eyebrow">GET TO KNOW ME</p>
+    <h2>About <span class="blue">Me.</span></h2>
+
+    <p class="about-text">
+      I'm a first-year Information Science & Engineering student
+      at BGS College of Engineering and Technology.
+
+      I believe learning goes beyond classrooms. I'm interested in
+      technology, problem-solving, creativity, sports and discovering
+      different perspectives.
+
+      I enjoy taking on challenges, learning new skills and turning
+      ideas into practical experiences. My goal is to keep growing
+      as an engineer while exploring opportunities beyond academics.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container reveal">
+    <p class="eyebrow">MY LEARNING JOURNEY</p>
+    <h2>Education & <span class="blue">Skills.</span></h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <small>2026 – PRESENT</small>
+        <h3>B.Tech – Information Science & Engineering</h3>
+        <p class="about-text">
+          BGS College of Engineering and Technology
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <small>2022 – 2024</small>
+        <h3>Pre-University – PCMB</h3>
+        <p class="about-text">
+          Sri Sri Ravi Shankar Vidya Mandir
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <small>2022</small>
+        <h3>Secondary Education</h3>
+        <p class="about-text">
+          Jnana Mudra Vidyanikethana
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin:35px 0 15px">Technical Skills & Learning</h3>
+    <div class="skills">
+      <span class="skill">Python – Learning</span>
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">Git & GitHub</span>
+      <span class="skill">Problem Solving</span>
+      <span class="skill">AI Fundamentals</span>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="container reveal">
+    <p class="eyebrow">MILESTONES</p>
+    <h2>Achievements & <span class="blue">Experiences.</span></h2>
+
+    <div class="grid">
+      <article class="card">
+        <h3>🏐 Volleyball</h3>
+        <p>First place in the department-level competition.</p>
+      </article>
+
+      <article class="card">
+        <h3>🏀 Basketball</h3>
+        <p>First place at the college athletics event.</p>
+      </article>
+
+      <article class="card">
+        <h3>🏅 Athletics</h3>
+        <p>Actively participating in sports and physical challenges.</p>
+      </article>
+
+      <article class="card">
+        <h3>🎓 Academics</h3>
+        <p>Strong academic foundation in PCMB and engineering studies.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container reveal">
+    <p class="eyebrow">BUILDING IDEAS</p>
+    <h2>Projects & <span class="blue">Activities.</span></h2>
+    <p class="section-intro">
+      A collection of ideas, experiments and projects I'm
+      developing throughout my engineering journey.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>IoT-Based Smart EV Battery Thermal Management</h3>
+        <p>
+          Exploring battery temperature monitoring, thermal
+          management, sensors and intelligent temperature prediction.
+        </p>
+        <span class="tag">IoT</span>
+        <span class="tag">ESP32</span>
+        <span class="tag">AI</span>
+      </article>
+
+      <article class="card">
+        <h3>Future Projects</h3>
+        <p>
+          More engineering experiments, software projects and
+          practical solutions will be documented here.
+        </p>
+        <span class="tag">Learning</span>
+        <span class="tag">Innovation</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container reveal">
+    <p class="eyebrow">BEYOND THE SCREEN</p>
+    <h2>My <span class="blue">Gallery.</span></h2>
+    <p class="section-intro">
+      Moments from projects, sports, college and experiences.
+      Replace these placeholders with your own photographs.
+    </p>
+
+    <div class="gallery">
+      <img src="assets/profile.jpg" alt="Profile photograph">
+      <img src="assets/project.jpg" alt="Engineering project">
+      <img src="assets/sports.jpg" alt="Sports experience">
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact reveal">
+    <p class="eyebrow">LET'S CONNECT</p>
+    <h2>Have an idea? Let's <span class="blue">Connect.</span></h2>
+
+    <p class="section-intro" style="margin:15px auto">
+      I'm always interested in learning, collaborating
+      and exploring new opportunities.
+    </p>
+
+    <div class="buttons">
+      <a class="btn primary" href="mailto:YOUR-EMAIL@example.com">
+        Email Me
+      </a>
+
+      <a class="btn" href="https://github.com/YOUR-USERNAME">
+        GitHub
+      </a>
+
+      <a class="btn" href="https://linkedin.com/in/YOUR-LINKEDIN">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 YOUR NAME. Built with curiosity and creativity.</p>
+  <p>Learning Beyond Classrooms. Building Beyond Boundaries.</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
+
+</body>
+</html>
